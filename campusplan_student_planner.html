@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusPlan — Student Planner</title>
+<style>
+:root{--ink:#202638;--muted:#778096;--line:#e9ebf2;--bg:#f6f7fb;--purple:#7667e8;--purple-soft:#efedff;--teal:#2c9b91;--peach:#f1a36f;--blue:#6795df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:auto;padding:28px 32px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:var(--purple);color:white;display:grid;place-items:center;font-size:21px;font-weight:800}.brand h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:10px;align-items:center}.date-label{color:var(--muted);font-size:13px;margin-right:8px}.btn{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;border-radius:11px;font-weight:650}.btn.primary{background:var(--purple);border-color:var(--purple);color:white}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.welcome{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}.welcome h2{margin:0;font-size:22px;letter-spacing:-.5px}.welcome p{margin:5px 0 0;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{padding:14px 16px;border-radius:14px;background:#fafaff;border:1px solid #f0effa}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:23px;margin-top:4px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 16px}.toolbar h3{font-size:16px;margin:0}.tabs{display:flex;background:#f3f4f8;padding:4px;border-radius:10px}.tabs button{border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:7px}.tabs button.active{background:white;color:var(--ink);box-shadow:0 1px 4px #20263814}.week-head,.week-grid{display:grid;grid-template-columns:58px repeat(5,minmax(0,1fr))}.week-head{border-bottom:1px solid var(--line);padding-bottom:10px}.day{text-align:center;font-size:12px;color:var(--muted)}.day b{display:block;color:var(--ink);font-size:13px;margin-top:3px}.week-grid{position:relative}.times{display:flex;flex-direction:column}.time{height:68px;color:#9aa1b1;font-size:11px;transform:translateY(-7px)}.day-column{position:relative;height:748px;border-left:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 67px,#eef0f5 67px,#eef0f5 68px)}.event{position:absolute;left:5px;right:5px;border-radius:9px;padding:7px 8px;overflow:hidden;font-size:11px;border-left:3px solid var(--purple);background:var(--purple-soft);color:#4d43a5}.event strong{display:block;font-size:12px;margin-bottom:2px}.event small{display:block;opacity:.8;font-size:10px}.event.teal{background:#e7f6f3;border-color:var(--teal);color:#216d66}.event.peach{background:#fff1e8;border-color:var(--peach);color:#9a5a2d}.event.blue{background:#eaf1fc;border-color:var(--blue);color:#3f659e}.month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.month-grid .dow{text-align:center;color:var(--muted);font-size:11px;padding:8px}.month-cell{min-height:82px;border:1px solid var(--line);border-radius:10px;padding:7px;font-size:12px}.month-cell.today{border-color:var(--purple);background:#faf9ff}.month-cell.muted{color:#b3b8c4;background:#fafafa}.dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin:5px 3px 0 0;background:var(--purple)}.side{display:flex;flex-direction:column;gap:16px}.side h3{font-size:15px;margin:0 0 13px}.agenda-item{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}.agenda-item:last-child{border:0}.agenda-time{font-size:11px;color:var(--muted);width:56px;flex-shrink:0}.agenda-item strong{display:block;font-size:12px}.agenda-item small{color:var(--muted)}.color-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}.task{display:flex;align-items:center;gap:9px;padding:8px 0;font-size:12px}.task input{accent-color:var(--purple);width:15px;height:15px}.task.done span{text-decoration:line-through;color:#a1a7b4}.empty{color:var(--muted);font-size:12px;padding:12px 0}.modal-backdrop{position:fixed;inset:0;background:#171b2b66;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal{width:min(440px,100%);background:white;border-radius:18px;padding:22px}.modal h3{margin:0 0 16px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;width:100%;background:white;color:var(--ink)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.hint{font-size:11px;color:var(--muted);margin-top:12px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.shell{padding:20px}.week-grid{overflow-x:auto}.week-head,.week-grid{min-width:650px}.panel.calendar-panel{overflow-x:auto}}
+@media(max-width:600px){.shell{padding:14px}.top{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.date-label{display:none}.welcome{display:block}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:19px}.side{grid-template-columns:1fr}.panel{padding:14px}.toolbar{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top">
+ <div class="brand"><div class="logo">C</div><div><h1>CampusPlan</h1><p>Your semester, organised.</p></div></div>
+ <div class="top-actions"><span class="date-label" id="todayLabel"></span><button class="btn" id="todayBtn">Today</button><button class="btn primary" id="addBtn">＋ Add event</button></div>
+</header>
+<div class="layout">
+<main>
+ <section class="panel">
+  <div class="welcome"><div><h2 id="greeting">Good afternoon 👋</h2><p>Here's what's happening in your study week.</p></div></div>
+  <div class="stats">
+   <div class="stat"><span>Classes this week</span><strong id="classCount">0</strong></div>
+   <div class="stat"><span>Upcoming tasks</span><strong id="taskCount">0</strong></div>
+   <div class="stat"><span>Free days</span><strong id="freeCount">0</strong></div>
+  </div>
+ </section>
+ <section class="panel calendar-panel" style="margin-top:18px">
+  <div class="toolbar"><div><h3 id="periodTitle">This week</h3><p id="rangeText" style="margin:3px 0 0;color:var(--muted);font-size:12px"></p></div>
+   <div style="display:flex;gap:8px;align-items:center"><button class="btn" id="prevBtn" aria-label="Previous period">‹</button><button class="btn" id="nextBtn" aria-label="Next period">›</button><div class="tabs"><button class="active" data-view="week">Week</button><button data-view="month">Month</button></div></div>
+  </div>
+  <div id="weekView">
+   <div class="week-head" id="weekHead"></div><div class="week-grid" id="weekGrid"></div>
+  </div>
+  <div id="monthView" style="display:none"><div class="month-grid" id="monthGrid"></div></div>
+  <p class="hint">Tip: Select “Add event” to add classes, assignments, study sessions or personal plans. Your changes are saved in this browser.</p>
+ </section>
+</main>
+<aside class="side">
+ <section class="panel"><h3>Today's agenda</h3><div id="agenda"></div></section>
+ <section class="panel"><h3>Quick tasks <span style="color:var(--muted);font-weight:400;font-size:11px">· tick when done</span></h3><div id="tasks"></div><button class="btn" id="taskBtn" style="width:100%;margin-top:8px">＋ Add task</button></section>
+</aside>
+</div>
+</div>
+<div class="modal-backdrop" id="eventModal">
+ <form class="modal" id="eventForm"><h3 id="modalTitle">Add an event</h3>
+  <div class="field"><label for="eventName">Event name</label><input id="eventName" required maxlength="60" placeholder="e.g. Communication Theory"></div>
+  <div class="field"><label for="eventType">Type</label><select id="eventType"><option value="class">Class</option><option value="assignment">Assignment / deadline</option><option value="study">Study session</option><option value="personal">Personal</option></select></div>
+  <div class="field"><label for="eventDate">Date</label><input id="eventDate" type="date" required></div>
+  <div class="form-row"><div class="field"><label for="eventStart">Start time</label><input id="eventStart" type="time" value="09:00" required></div><div class="field"><label for="eventEnd">End time</label><input id="eventEnd" type="time" value="10:00" required></div></div>
+  <div class="field"><label for="eventPlace">Venue / notes</label><input id="eventPlace" maxlength="80" placeholder="e.g. DK A, School of Communication"></div>
+  <div class="modal-actions"><button type="button" class="btn" id="cancelBtn">Cancel</button><button class="btn primary" type="submit">Save event</button></div>
+ </form>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const startWeek=d=>{let x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const fmt=d=>d.toLocaleDateString('en-MY',{day:'numeric',month:'short'});
+const today=new Date();today.setHours(0,0,0,0);
+let anchor=new Date(today),view='week',editing=null;
+const sample=[
+ ['YKT230 Research Methods','class',0,'09:00','11:00','DK Foyer','purple'],
+ ['YBP232 Advertising','class',1,'10:00','12:00','Lecture Hall 3','teal'],
+ ['YKT231 SDG Communication','class',2,'14:00','16:00','School of Communication','blue'],
+ ['YDP203 Media Production','class',3,'09:00','11:00','Studio 2','peach'],
+ ['YBP231 Public Relations','class',4,'11:00','13:00','DK A','purple'],
+ ['Group meeting — Croffle campaign','study',1,'14:00','15:00','Library','blue'],
+ ['Read Week 8 lecture notes','assignment',2,'17:00','18:00','Due this week','peach']
+];
+let events=JSON.parse(localStorage.getItem('campusplan-events')||'null');
+if(!events){events=sample.map((a,i)=>{let d=startWeek(today);d.setDate(d.getDate()+a[2]);return{id:'s'+i,title:a[0],type:a[1],date:iso(d),start:a[3],end:a[4],place:a[5],tone:a[6]}})}
+let tasks=JSON.parse(localStorage.getItem('campusplan-tasks')||'null')||[{id:1,text:'Review lecture slides',done:false},{id:2,text:'Prepare group presentation',done:false},{id:3,text:'Submit research proposal',done:true}];
+function save(){localStorage.setItem('campusplan-events',JSON.stringify(events));localStorage.setItem('campusplan-tasks',JSON.stringify(tasks))}
+function eventTone(e){return e.type==='class'?'purple':e.type==='study'?'blue':e.type==='assignment'?'peach':'teal'}
+function eventColor(e){return eventTone(e)}
+function eventDateTime(e){return parse(e.date)}
+function render(){
+ const ws=startWeek(anchor),we=new Date(ws);we.setDate(we.getDate()+4);
+ $('todayLabel').textContent=today.toLocaleDateString('en-MY',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+ $('greeting').textContent=(new Date().getHours()<12?'Good morning':new Date().getHours()<18?'Good afternoon':'Good evening')+' 👋';
+ const weekEvents=events.filter(e=>{let d=eventDateTime(e);return d>=ws&&d<new Date(ws.getFullYear(),ws.getMonth(),ws.getDate()+5)});
+ $('classCount').textContent=weekEvents.filter(e=>e.type==='class').length;
+ $('taskCount').textContent=tasks.filter(t=>!t.done).length;
+ $('freeCount').textContent=Math.max(0,5-new Set(weekEvents.filter(e=>e.type==='class').map(e=>eventDateTime(e).getDay())).size);
+ $('periodTitle').textContent=view==='week'?'Weekly timetable':'Monthly planner';
+ $('rangeText').textContent=view==='week'?`${fmt(ws)} – ${fmt(we)}, ${we.getFullYear()}`:anchor.toLocaleDateString('en-MY',{month:'long',year:'numeric'});
+ $('weekView').style.display=view==='week'?'block':'none';$('monthView').style.display=view==='month'?'block':'none';
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+ if(view==='week')renderWeek(ws);else renderMonth();
+ renderAgenda();renderTasks();save();
+}
+function renderWeek(ws){
+ const names=['Mon','Tue','Wed','Thu','Fri'];$('weekHead').innerHTML='<div></div>'+names.map((n,i)=>{let d=new Date(ws);d.setDate(d.getDate()+i);return `<div class="day">${n}<b>${d.getDate()}</b></div>`}).join('');
+ let html='<div class="times">'+Array.from({length:11},(_,i)=>`<div class="time">${pad(i+8)}:00</div>`).join('')+'</div>';
+ for(let i=0;i<5;i++){let d=new Date(ws);d.setDate(d.getDate()+i);let key=iso(d);html+=`<div class="day-column" aria-label="${key}">`+events.filter(e=>e.date===key).map(e=>{let [sh,sm]=e.start.split(':').map(Number),[eh,em]=e.end.split(':').map(Number);let top=((sh-8)*60+sm)/60*68,height=Math.max(28,((eh*60+em)-(sh*60+sm))/60*68);return `<button class="event ${eventTone(e)}" data-edit="${e.id}" style="top:${Math.max(0,top)}px;height:${Math.min(748-top,height)}px;text-align:left" title="Edit ${e.title}"><strong>${e.title}</strong><small>${e.start}–${e.end}</small><small>${e.place||e.type}</small></button>`}).join('')+'</div>'}
+ $('weekGrid').innerHTML=html;$('weekGrid').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.edit)));
+}
+function renderMonth(){
+ const first=new Date(anchor.getFullYear(),anchor.getMonth(),1),offset=(first.getDay()+6)%7,start=new Date(first);start.setDate(1-offset);
+ let html=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="dow">${x}</div>`).join('');
+ for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=iso(d),ev=events.filter(e=>e.date===key);html+=`<div class="month-cell ${d.getMonth()!==anchor.getMonth()?'muted':''} ${+d===+today?'today':''}"><b>${d.getDate()}</b><div>${ev.slice(0,3).map(e=>`<span class="dot" title="${e.title}"></span>`).join('')}</div>${ev.length?`<small>${ev.length} event${ev.length>1?'s':''}</small>`:''}</div>`}
+ $('monthGrid').innerHTML=html;
+}
+function renderAgenda(){
+ const key=iso(today),list=events.filter(e=>e.date===key).sort((a,b)=>a.start.localeCompare(b.start));
+ $('agenda').innerHTML=list.length?list.map(e=>`<div class="agenda-item"><span class="color-dot" style="background:var(--${eventColor(e)==='purple'?'purple':eventColor(e)==='teal'?'teal':eventColor(e)==='peach'?'peach':'blue'})"></span><div class="agenda-time">${e.start}</div><div><strong>${e.title}</strong><small>${e.end} · ${e.place||e.type}</small></div></div>`).join(''):'<p class="empty">No events today. Enjoy your free time!</p>';
+}
+function renderTasks(){
+ $('tasks').innerHTML=tasks.length?tasks.map(t=>`<label class="task ${t.done?'done':''}"><input type="checkbox" data-task="${t.id}" ${t.done?'checked':''}><span>${t.text}</span></label>`).join(''):'<p class="empty">No tasks yet. Add one to stay on track.</p>';
+ $('tasks').querySelectorAll('[data-task]').forEach(c=>c.addEventListener('change',()=>{let t=tasks.find(x=>x.id==c.dataset.task);if(t)t.done=c.checked;render()}));
+}
+function openModal(id=null){
+ editing=id;const e=id?events.find(x=>x.id===id):null;
+ $('modalTitle').textContent=e?'Edit event':'Add an event';$('eventName').value=e?.title||'';$('eventType').value=e?.type||'class';$('eventDate').value=e?.date||iso(anchor);$('eventStart').value=e?.start||'09:00';$('eventEnd').value=e?.end||'10:00';$('eventPlace').value=e?.place||'';
+ $('eventModal').style.display='flex';
+}
+function closeModal(){$('eventModal').style.display='none';editing=null}
+$('addBtn').addEventListener('click',()=>openModal());$('cancelBtn').addEventListener('click',closeModal);
+$('eventModal').addEventListener('click',e=>{if(e.target===$('eventModal'))closeModal()});
+$('eventForm').addEventListener('submit',e=>{e.preventDefault();let start=$('eventStart').value,end=$('eventEnd').value;if(end<=start){alert('End time must be later than start time.');return}
+ let item={id:editing||'e'+Date.now(),title:$('eventName').value.trim(),type:$('eventType').value,date:$('eventDate').value,start,end,place:$('eventPlace').value.trim()};
+ if(editing)events=events.map(x=>x.id===editing?item:x);else events.push(item);anchor=parse(item.date);closeModal();render()});
+$('taskBtn').addEventListener('click',()=>{let t=prompt('What do you need to do?');if(t&&t.trim()){tasks.push({id:Date.now(),text:t.trim(),done:false});render()}});
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;render()}));
+$('prevBtn').addEventListener('click',()=>{if(view==='week')anchor.setDate(anchor.getDate()-7);else anchor.setMonth(anchor.getMonth()-1);render()});
+$('nextBtn').addEventListener('click',()=>{if(view==='week')anchor.setDate(anchor.getDate()+7);else anchor.setMonth(anchor.getMonth()+1);render()});
+$('todayBtn').addEventListener('click',()=>{anchor=new Date(today);render()});
+render();
+})();
+</script>
+</body>
+</html>
